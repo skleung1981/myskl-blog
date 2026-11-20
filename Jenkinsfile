@@ -65,15 +65,29 @@ pipeline {
                 roleAccount: '785139344768',
                 roleSessionName: "jenkins-${env.BUILD_NUMBER}") {
 
+          // Upload order matters: assets first, HTML last, so a page never
+          // references a chunk that is not in the bucket yet.
+
+          // 1. Hashed build output (file names change every build) -> cache forever.
           s3Upload(bucket: env.BUCKET, workingDir: env.OUT,
-                   includePathPattern: '**/*', excludePathPattern: 'index.html',
+                   includePathPattern: '**/*.js,**/*.css,media/**',
                    cacheControl: 'public, max-age=31536000, immutable')
 
+          // 2. Un-hashed static files from public/ (images, favicon, ...) -> cache 1 day,
+          //    since replacing a file under the same name must show up eventually.
           s3Upload(bucket: env.BUCKET, workingDir: env.OUT,
-                   includePathPattern: 'index.html',
+                   includePathPattern: '**/*',
+                   excludePathPattern: '**/*.html,**/*.js,**/*.css,media/**',
+                   cacheControl: 'public, max-age=86400')
+
+          // 3. Every prerendered page (index.html, homelab/index.html, index.csr.html, ...)
+          //    -> always revalidate so a deploy is visible immediately.
+          s3Upload(bucket: env.BUCKET, workingDir: env.OUT,
+                   includePathPattern: '**/*.html',
                    cacheControl: 'no-cache')
 
-          cfInvalidate(distribution: env.DIST, paths: ['/index.html'])
+          // '/*' counts as a single invalidation path, and covers every page and static file.
+          cfInvalidate(distribution: env.DIST, paths: ['/*'])
         }
       }
     }
