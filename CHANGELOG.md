@@ -1,6 +1,14 @@
 
 # CHANGE LOG
 
+### 0.0.2 - Trial version
+- Finalize the front page layout
+  - projects
+  - homelab
+  - writing
+  - book list
+- Update Jenkinsfile as it is SSG 
+
 ### 0.0.1 - Initial setup
 - Set it as blank page
 - Add CHANGELOG.md

@@ -1,0 +1,70 @@
+{
+  "homelab_devices": [
+    {
+      "hostname": "Saturn",
+      "motherboard": "Asus TUF B850-PLUS WIFI",
+      "cpu": "AMD Ryzen 7 9700X Processor",
+      "memory": "Kingston FURY Beast Black DDR5 64 GB",
+      "os": ["Fedora 44 with KDE", "Windows 11"],
+      "gpu": "Asus TUF 5080 (16GB) OC",
+      "storage": [
+        "WD BLACK SN850X NVMe SSD 2TB",
+        "Samsung NVMe SSD 1TB (Windows)",
+        "Kingston SSD - 480GB",
+        "Kingston SSD - 240GB"
+      ],
+      "usage": ["Homelab (e.g. local k8s running CI/CD service)"],
+      "status": "active"
+    },
+    {
+      "hostname": "Epimetheus",
+      "motherboard": "Raspberry Pi 5",
+      "cpu": "ARM Cortex-A76",
+      "memory": "8 GB",
+      "os": ["Raspberry OS (64bit)"],
+      "gpu": null,
+      "storage": ["MicroSD - 512 GB"],
+      "usage": ["Always-on host for backend services (24/7)"],
+      "status": "active"
+    },
+    {
+      "hostname": "Janus",
+      "motherboard": "Raspberry Pi 3B+",
+      "cpu": "ARM Cortex-A53",
+      "memory": "1 GB",
+      "os": ["Raspberry OS (64bit)"],
+      "gpu": null,
+      "storage": ["MicroSD - 64 GB"],
+      "usage": ["Main Hub in IoT project"],
+      "status": "idle"
+    },
+    {
+      "hostname": "Pico 1",
+      "motherboard": "Raspberry Pi Pico W",
+      "cpu": "RP2040 (dual ARM Cortex-M0+)",
+      "memory": "264 KB",
+      "os": [],
+      "gpu": null,
+      "storage": ["2 MB"],
+      "usage": [],
+      "status": "idle"
+    },
+    {
+      "hostname": "Pico 2",
+      "motherboard": "Raspberry Pi Pico W",
+      "cpu": "RP2040 (dual ARM Cortex-M0+)",
+      "memory": "264 KB",
+      "os": [],
+      "gpu": null,
+      "storage": ["2 MB"],
+      "usage": [],
+      "status": "idle"
+    }
+  ],
+  "accessories": [
+    {
+      "name": "Camera Module 3",
+      "assigned_to": null
+    }
+  ]
+}

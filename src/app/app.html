@@ -1,4 +1,58 @@
-<main>
-  <h1>It is {{ siteLabel }} site but still under development</h1>
-</main>
-<router-outlet />
+<a
+  href="#main"
+  class="sr-only rounded-lg bg-accent px-4 py-2 font-medium text-bg focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
+  >Skip to content</a
+>
+
+<header class="sticky top-0 z-40 border-b border-border bg-bg/85 backdrop-blur">
+  <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
+    <a routerLink="/" class="font-mono text-lg font-bold text-text" aria-label="myskl home">
+      skl<span class="text-accent">_</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="flex items-center gap-1 text-sm sm:gap-4">
+        @for (item of nav; track item.label) {
+          <li>
+            <a
+              [routerLink]="item.path"
+              [fragment]="item.fragment"
+              [routerLinkActive]="item.fragment ? [] : 'text-text'"
+              [routerLinkActiveOptions]="{ exact: true }"
+              [ariaCurrentWhenActive]="item.fragment ? false : 'page'"
+              class="rounded-md px-2 py-1 text-muted transition-colors hover:text-text"
+              >{{ item.label }}</a
+            >
+          </li>
+        }
+        @if (!isProd) {
+          <li>
+            <span
+              class="rounded-full border border-warn/60 px-2 py-0.5 font-mono text-xs text-warn"
+              >{{ siteLabel }}</span
+            >
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="pt-6">
+  <router-outlet />
+</div>
+
+<footer class="border-t border-border py-6 text-center font-mono text-xs text-muted">
+  built with Angular · coded with
+  <a
+    href="https://claude.com/claude-code"
+    class="text-accent underline decoration-border underline-offset-4 hover:decoration-accent"
+    >Claude Code</a
+  >
+  · deployed by Jenkins on
+  <a
+    routerLink="/"
+    fragment="homelab"
+    class="text-accent underline decoration-border underline-offset-4 hover:decoration-accent"
+    >Saturn</a
+  >, the heart of my homelab
+</footer>
