@@ -1,6 +1,12 @@
 
 # CHANGE LOG
 
+### 0.0.3 - Revise the writing section
+- For posts, use Markdown instead of JSON
+- Add LinkedIn 
+- Update footer
+  - Add copyright
+
 ### 0.0.2 - Trial version
 - Finalize the front page layout
   - projects

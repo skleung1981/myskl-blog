@@ -25,6 +25,7 @@ export const PROFILE: Profile = {
   ],
   links: [
     { label: 'GitHub', href: 'https://github.com/skleung1981' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/kelvin-leung-94664b53/' },
     { label: 'Writing', href: '#writing' },
   ],
 };

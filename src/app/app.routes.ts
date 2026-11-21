@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { findPost } from './data/posts';
 import { findProject } from './data/projects';
+import { postHtmlResolver } from './features/posts/post-html.resolver';
 
 export const routes: Routes = [
   {
@@ -27,6 +28,7 @@ export const routes: Routes = [
   {
     path: 'posts/:slug',
     loadComponent: () => import('./features/posts/post-detail').then((m) => m.PostDetail),
+    resolve: { html: postHtmlResolver },
     title: (route) => `${findPost(route.paramMap.get('slug'))?.title ?? 'Post not found'} — myskl`,
   },
 ];

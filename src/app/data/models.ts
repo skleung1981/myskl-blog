@@ -82,7 +82,9 @@ export interface Post {
   readonly date: string;
   readonly tag: string;
   readonly category: PostCategory;
-  readonly content: string;
+  /** Frontmatter summary, or the post's first paragraph. */
+  readonly summary: string;
+  readonly readingMinutes: number;
 }
 
 export interface PlatformNamespace {

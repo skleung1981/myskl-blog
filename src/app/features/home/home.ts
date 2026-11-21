@@ -5,7 +5,7 @@ import { CURRENTLY_BUILDING } from '../../data/status';
 import { CURRENTLY_READING } from '../../data/reading';
 import { FEATURED_PROJECTS } from '../../data/projects';
 import { HOMELAB_DEVICES, HOMELAB_SERVICES } from '../../data/homelab';
-import { POSTS } from '../../data/posts';
+import { POSTS_NEWEST_FIRST } from '../../data/posts';
 import { HeroCard } from './hero-card';
 import { StatusCard } from './status-card';
 import { ReadingCard } from './reading-card';
@@ -66,5 +66,5 @@ export class Home {
   protected readonly projects = FEATURED_PROJECTS;
   protected readonly devices = HOMELAB_DEVICES;
   protected readonly services = HOMELAB_SERVICES;
-  protected readonly posts = POSTS;
+  protected readonly posts = POSTS_NEWEST_FIRST;
 }

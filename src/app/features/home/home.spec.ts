@@ -38,6 +38,18 @@ describe('Home', () => {
     expect(dates).toEqual([...dates].sort().reverse());
   });
 
+  it('shows each date exactly as written, even in summer time', () => {
+    for (const t of el.querySelectorAll('#writing time')) {
+      expect(t.textContent?.trim()).toBe(t.getAttribute('datetime'));
+    }
+  });
+
+  it('shows each post summary and reading time', () => {
+    const first = el.querySelector('#writing li')?.textContent ?? '';
+    expect(first).toContain('1 min read');
+    expect(first).toContain('every developer needs to know Terraform');
+  });
+
   it('shows reading progress', () => {
     const percents = [...el.querySelectorAll('[data-testid="reading-percent"]')].map((p) =>
       p.textContent?.trim(),
