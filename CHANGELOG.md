@@ -2,7 +2,7 @@
 # CHANGE LOG
 
 ### 0.0.3 - Revise the writing section
-- For posts, use Markdown instead of JSON
+- For posts, use Markdown instead of hard-coded strings in a TypeScript file
 - Add LinkedIn 
 - Update footer
   - Add copyright
