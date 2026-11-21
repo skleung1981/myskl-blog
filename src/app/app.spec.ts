@@ -32,6 +32,13 @@ describe('App', () => {
     expect(writing?.getAttribute('href')).toBe('/posts/learning-terraform');
   });
 
+  it('shows the copyright notice in the footer', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const footer = (fixture.nativeElement as HTMLElement).querySelector('footer');
+    expect(footer?.textContent).toContain('© 2026 Shu Kan Leung (Kelvin). All rights reserved.');
+  });
+
   it('shows the environment badge outside production', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();

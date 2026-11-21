@@ -1,11 +1,11 @@
-import { Component, computed, input } from '@angular/core';
-import { DatePipe } from '@angular/common';
+import { Component, computed, DestroyRef, effect, inject, input } from '@angular/core';
+import { Meta } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { findPost, POSTS_NEWEST_FIRST } from '../../data/posts';
 
 @Component({
   selector: 'app-post-detail',
-  imports: [RouterLink, DatePipe],
+  imports: [RouterLink],
   template: `
     <main id="main" tabindex="-1" class="mx-auto max-w-3xl px-4 pb-16 outline-none sm:px-6">
       <a
@@ -20,22 +20,19 @@ import { findPost, POSTS_NEWEST_FIRST } from '../../data/posts';
           <header>
             <div class="flex items-center gap-3">
               <time [attr.datetime]="p.date" class="font-mono text-xs text-muted">{{
-                p.date | date: 'yyyy-MM-dd' : 'UTC'
+                p.date
               }}</time>
               <span
                 class="rounded-md bg-surface-2 px-2 py-0.5 font-mono text-xs"
                 [class]="p.category === 'tech' ? 'text-accent' : 'text-warn'"
                 >{{ p.tag }}</span
               >
+              <span class="font-mono text-xs text-muted">{{ p.readingMinutes }} min read</span>
             </div>
             <h1 class="mt-3 text-3xl font-bold tracking-tight text-text">{{ p.title }}</h1>
           </header>
 
-          <div class="mt-6 space-y-4 leading-relaxed text-text">
-            @for (paragraph of paragraphs(); track $index) {
-              <p>{{ paragraph }}</p>
-            }
-          </div>
+          <div class="prose prose-blog mt-6 max-w-none" [innerHTML]="html()"></div>
         </article>
 
         @if (newer() || older()) {
@@ -77,16 +74,19 @@ export class PostDetail {
   /** Bound from the :slug route parameter. */
   readonly slug = input.required<string>();
 
+  /** Compiled post body, bound from the route's `html` resolver. */
+  readonly html = input('');
+
   protected readonly post = computed(() => findPost(this.slug()));
 
-  /** Blank lines in \`content\` separate paragraphs. */
-  protected readonly paragraphs = computed(
-    () =>
-      this.post()
-        ?.content.split(/\n\s*\n/)
-        .map((p) => p.trim())
-        .filter(Boolean) ?? [],
-  );
+  constructor() {
+    const meta = inject(Meta);
+    effect(() => {
+      const summary = this.post()?.summary;
+      if (summary) meta.updateTag({ name: 'description', content: summary });
+    });
+    inject(DestroyRef).onDestroy(() => meta.removeTag('name="description"'));
+  }
 
   private readonly index = computed(() =>
     POSTS_NEWEST_FIRST.findIndex((p) => p.slug === this.slug()),
