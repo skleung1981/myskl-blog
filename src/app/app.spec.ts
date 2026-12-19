@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { App } from './app';
+import { LATEST_POST } from './data/posts';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -29,7 +30,7 @@ describe('App', () => {
     const writing = [
       ...(fixture.nativeElement as HTMLElement).querySelectorAll('nav[aria-label="Main"] a'),
     ].find((a) => a.textContent?.trim() === 'Writing');
-    expect(writing?.getAttribute('href')).toBe('/posts/learning-terraform');
+    expect(writing?.getAttribute('href')).toBe(`/posts/${LATEST_POST.slug}`);
   });
 
   it('shows the copyright notice in the footer', async () => {

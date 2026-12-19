@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { LATEST_POST } from '../../data/posts';
 import { Home } from './home';
 
 describe('Home', () => {
@@ -46,8 +47,8 @@ describe('Home', () => {
 
   it('shows each post summary and reading time', () => {
     const first = el.querySelector('#writing li')?.textContent ?? '';
-    expect(first).toContain('1 min read');
-    expect(first).toContain('every developer needs to know Terraform');
+    expect(first).toContain(`${LATEST_POST.readingMinutes} min read`);
+    expect(first).toContain(LATEST_POST.summary);
   });
 
   it('shows reading progress', () => {
@@ -85,6 +86,6 @@ describe('Home', () => {
   });
 
   it('links each post to its own page', () => {
-    expect(el.querySelector('#writing a')?.getAttribute('href')).toBe('/posts/learning-terraform');
+    expect(el.querySelector('#writing a')?.getAttribute('href')).toBe(`/posts/${LATEST_POST.slug}`);
   });
 });
