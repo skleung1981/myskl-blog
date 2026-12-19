@@ -1,6 +1,9 @@
 
 # CHANGE LOG
 
+### 0.0.4 - Regular update - 2026 Dec
+- Add new post - Learning Spring AI
+
 ### 0.0.3 - Revise the writing section
 - For posts, use Markdown instead of hard-coded strings in a TypeScript file
 - Add LinkedIn 

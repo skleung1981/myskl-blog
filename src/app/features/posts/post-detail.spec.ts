@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { loadPostHtml } from '../../data/posts';
+import { loadPostHtml, POSTS_NEWEST_FIRST } from '../../data/posts';
 import { PostDetail } from './post-detail';
 
 describe('PostDetail', () => {
@@ -44,13 +44,16 @@ describe('PostDetail', () => {
   });
 
   it('links the newest post only to an older one', async () => {
-    const links = moreLinks(await render('learning-terraform'));
-    expect(links).toEqual(['Older post: Learning Kotlin']);
+    const [newest, older] = POSTS_NEWEST_FIRST;
+    const links = moreLinks(await render(newest.slug));
+    expect(links).toEqual([`Older post: ${older.title}`]);
   });
 
   it('links the oldest post only to a newer one', async () => {
-    const links = moreLinks(await render('tokyo-marathon-2027'));
-    expect(links).toEqual(['Newer post: Finalizing the Local CI/CD on Saturn']);
+    const oldest = POSTS_NEWEST_FIRST.at(-1)!;
+    const newer = POSTS_NEWEST_FIRST.at(-2)!;
+    const links = moreLinks(await render(oldest.slug));
+    expect(links).toEqual([`Newer post: ${newer.title}`]);
   });
 
   it('shows a not-found message for an unknown slug', async () => {
